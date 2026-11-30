@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonle</title>
+<meta name="description" content="Moonle — the daily word ladder to the MOON. Change one letter at a time and reach MOON in as few steps as possible.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header>
+  <button class="icon-btn" id="btn-help" aria-label="How to play">?</button>
+  <div class="brand">
+    <div class="moon-logo" aria-hidden="true"></div>
+    <h1>Moon<span class="gold">le</span></h1>
+  </div>
+  <button class="icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+</header>
+
+<nav class="modes" role="tablist">
+  <button data-mode="daily" class="active" role="tab">Daily</button>
+  <button data-mode="unlimited" role="tab">Unlimited</button>
+  <button data-mode="reverse" role="tab">Reverse</button>
+</nav>
+
+<main>
+  <p class="tagline" id="tagline">Get to <b>MOON</b> in as few steps as possible.</p>
+
+  <div class="ladder" id="ladder"></div>
+
+  <div class="meta">
+    <span id="puzzle-label">Daily #1</span>
+    <span class="dot">•</span>
+    <span>Par <b id="par">–</b></span>
+    <span class="dot">•</span>
+    <span>Steps <b id="steps">0</b></span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="actions">
+    <button class="pill" id="btn-hint">💡 Hint <span id="hint-count"></span></button>
+    <button class="pill primary hidden" id="btn-next">Next puzzle →</button>
+  </div>
+</main>
+
+<div class="keyboard" id="keyboard"></div>
+
+<!-- Help modal -->
+<div class="modal hidden" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="card">
+    <button class="close" data-close>×</button>
+    <h2 id="help-title">How to play</h2>
+    <p>Climb a word ladder from today’s start word all the way to <b>MOON</b>.</p>
+    <ol>
+      <li>Change <b>exactly one letter</b> per step. No adding, removing or swapping letters.</li>
+      <li>Every step must be a <b>real four‑letter word</b>.</li>
+      <li>Keep going until you land on <b>MOON</b>. 🌕</li>
+    </ol>
+    <div class="example">
+      <div class="mini">SOFT</div><div class="arrow">↓</div>
+      <div class="mini">SORT</div><div class="arrow">↓</div>
+      <div class="mini">SOOT</div><div class="arrow">↓</div>
+      <div class="mini">SOON</div><div class="arrow">↓</div>
+      <div class="mini win">MOON</div>
+    </div>
+    <p><b>Par</b> is the shortest path we know. Match it for a good night — beat it and you’ve found a shortcut through the stars. ✨</p>
+    <p>Letters that already match <b>MOON</b> glow gold.</p>
+    <p><b>Modes</b><br>
+      <b>Daily</b> – one shared start word per day, resets at midnight.<br>
+      <b>Unlimited</b> – random start words, play as many as you like.<br>
+      <b>Reverse</b> – start on the MOON and climb back down to the daily word.</p>
+  </div>
+</div>
+
+<!-- Stats modal -->
+<div class="modal hidden" id="modal-stats" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+  <div class="card">
+    <button class="close" data-close>×</button>
+    <h2 id="stats-title">Statistics</h2>
+    <div class="stat-grid">
+      <div><b id="st-played">0</b><span>Played</span></div>
+      <div><b id="st-won">0</b><span>Win %</span></div>
+      <div><b id="st-streak">0</b><span>Streak</span></div>
+      <div><b id="st-max">0</b><span>Best streak</span></div>
+    </div>
+    <h3>Daily results vs par</h3>
+    <div class="dist" id="st-dist"></div>
+    <div id="result-box" class="result hidden"></div>
+    <div class="share-row">
+      <button class="pill primary" id="btn-share">Share results</button>
+      <button class="pill" id="btn-share-streak">Share streak</button>
+    </div>
+    <p class="countdown" id="countdown"></p>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
